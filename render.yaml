@@ -1,0 +1,16 @@
+# 참고용 파일이에요. Render 의 "Blueprint" 로 만들 때만 읽혀요.
+# 화면에서 직접 "New Web Service" 로 만든다면 아래와 같은 값을 손으로 넣으면 돼요:
+#   Build Command: npm install    Start Command: npm start    Instance Type: Free
+services:
+  - type: web
+    name: memo-online
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        sync: false   # 값은 Render 화면에서 직접 넣어요 (비밀)
+      - key: INVITE_CODE
+        sync: false   # 값은 Render 화면에서 직접 넣어요 (비밀)
